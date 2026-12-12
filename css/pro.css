@@ -1,0 +1,123 @@
+/* Académie SMC & ICT — charte « Pro » : surfaces mates, une seule couleur d'accent, typographie Inter,
+   pas de dégradés, de halos ni de flou. Chargée en dernier : elle prime sur index.html et sections.css. */
+:root,:root[data-theme="dark"]{
+  --bg:#0d1117; --bg-2:#0d1117; --surface:#141922; --surface-solid:#141922; --surface-2:#1a202b; --chart-bg:#0f141c;
+  --line:#232a36; --line-strong:#2f3847;
+  --fg:#e6e9ef; --muted:#8a93a3; --faint:#646d7d;
+  --accent:#3b82f6; --accent-2:#60a5fa; --accent-soft:rgba(59,130,246,.12); --accent-ink:#ffffff;
+  --bull:#26a69a; --bull-soft:rgba(38,166,154,.12); --bear:#ef5350; --bear-soft:rgba(239,83,80,.12); --warn:#f0b429; --warn-soft:rgba(240,180,41,.10);
+  --zone-bull:rgba(38,166,154,.12); --zone-bear:rgba(239,83,80,.11); --zone-fvg:rgba(59,130,246,.12); --zone-crt:rgba(138,147,163,.10);
+  --glow-gold:none; --shadow:none;
+  --ga:#3b82f6; --gb:#3b82f6; --gc:#3b82f6; --ink:#fff;
+  --font-display:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:10px;
+}
+:root[data-theme="light"]{
+  --bg:#f5f6f8; --bg-2:#f5f6f8; --surface:#ffffff; --surface-solid:#ffffff; --surface-2:#f2f4f7; --chart-bg:#ffffff;
+  --line:#e3e6eb; --line-strong:#d2d7df;
+  --fg:#111827; --muted:#5b6473; --faint:#8b93a1;
+  --accent:#2563eb; --accent-2:#3b82f6; --accent-soft:rgba(37,99,235,.08); --accent-ink:#ffffff;
+  --bull:#089981; --bull-soft:rgba(8,153,129,.09); --bear:#e5484d; --bear-soft:rgba(229,72,77,.08); --warn:#b7791f; --warn-soft:rgba(183,121,31,.09);
+  --zone-bull:rgba(8,153,129,.10); --zone-bear:rgba(229,72,77,.09); --zone-fvg:rgba(37,99,235,.09);
+  --glow-gold:none; --shadow:0 1px 2px rgba(16,24,40,.04);
+  --ga:#2563eb; --gb:#2563eb; --gc:#2563eb; --ink:#fff;
+}
+:root[data-theme="tv"]{--ga:#2962ff;--gb:#2962ff;--gc:#2962ff;--ink:#fff;--glow-gold:none;--shadow:none;--font-display:"Inter",system-ui,sans-serif;--r:8px}
+
+/* fond et matières */
+body{font-size:14px;letter-spacing:-.003em}
+body::after,:root[data-theme] body::after{background:var(--bg)!important}
+.glass,.card,.controls,.top,.tabbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.card,.controls{background:var(--surface);box-shadow:var(--shadow)}
+.top{background:var(--surface)}
+.tabbar,:root[data-theme] .tabbar{background:var(--surface)!important}
+
+/* marque */
+.logo{width:32px;height:32px;border-radius:8px;background:var(--accent)!important;box-shadow:none!important}
+.logo svg path,.logo svg rect{stroke:#fff;fill:#fff}
+.brand h1{font-weight:650;font-size:17px;letter-spacing:-.015em}
+.brand h1 span{background:none!important;color:var(--muted)!important;-webkit-text-fill-color:currentColor;font-weight:500}
+.brand p{text-transform:none;letter-spacing:0;font-size:12px;margin-top:1px}
+
+/* navigation */
+.topnav a{border-radius:0;padding:9px 12px;font-weight:500}
+.topnav a[aria-current="true"],:root[data-theme] .topnav a[aria-current="true"]{background:transparent;color:var(--fg);border-bottom-color:var(--accent)}
+.tabbar a[aria-current="true"],:root[data-theme] .tabbar a[aria-current="true"]{color:var(--accent)}
+.tabbar a[aria-current="true"] svg{filter:none!important}
+
+/* titres et libellés */
+.sec-h h2::before{display:none}
+.sec-h h2,.xa-head h2,.bd-head h2{font-family:var(--font-body);font-weight:650;letter-spacing:-.015em}
+.xa-head h2,.bd-head h2{font-size:20px}
+.lbl{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;color:var(--muted)}
+
+/* boutons */
+.btn{border-radius:8px;border-color:var(--line-strong);background:var(--surface);box-shadow:none;font-weight:500}
+.btn:hover{border-color:var(--faint);background:var(--surface-2)}
+.btn.primary,:root[data-theme] .btn.primary{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;box-shadow:none!important;font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.iconbtn{border-radius:8px;background:var(--surface)}
+.iconbtn.gold{color:var(--accent);border-color:var(--accent)}
+.seg{border-radius:8px;background:var(--surface-2)}
+.seg button{border-radius:6px}
+.seg button[aria-pressed="true"],:root[data-theme] .seg button[aria-pressed="true"]{background:var(--surface)!important;color:var(--fg);box-shadow:0 0 0 1px var(--line-strong)!important}
+.switch[aria-pressed="true"]{box-shadow:none}
+.ic{display:block;flex:none}
+.iconbtn .ic,.btn .ic{display:inline-block;vertical-align:-3px}
+
+/* Académie */
+.xa-path a{border-radius:var(--r);background:var(--surface)}
+.xa-path .n{background:transparent;border:1px solid var(--line-strong);color:var(--fg);font:600 12px var(--font-body)}
+.xa-path em{color:var(--muted)}
+.xa-path li:first-child .n{background:var(--accent);border-color:var(--accent);color:#fff}
+.xa-track,.xa-intro,.xa-track.xa-ict,.xa-intro.xa-ict,.xa-track.xa-umar,.xa-intro.xa-umar{background:var(--surface)!important;border-color:var(--line)!important}
+.xa-track{border-top:2px solid var(--accent)!important}
+.xa-track.xa-umar{border-top-color:var(--warn)!important}
+.xa-av,.xa-av.big{border-radius:8px;font:700 12px var(--font-body);letter-spacing:.02em;background:var(--accent-soft);color:var(--accent);border:0}
+.xa-umar .xa-av{background:var(--warn-soft);color:var(--warn)}
+.xa-av.big{font-size:14px}
+.bar{background:var(--surface-2)!important}
+.bar i{background:var(--accent)!important;box-shadow:none!important}
+.lesson{border-radius:8px;background:var(--surface)}
+.lesson:hover{background:var(--surface-2)}
+.lesson .ln-n{font-family:var(--font-body);font-weight:600}
+.lesson .ln-n .ic,.xa-ladder .n .ic{width:13px;height:13px;color:var(--faint)}
+.xa-tag{font-family:var(--font-body);border-radius:4px}
+.ac-hero{background:var(--surface)!important}
+.ac-hero .big{font-family:var(--font-body);font-weight:650}
+
+/* Tableau d'analyse */
+.bd-bar{gap:12px}
+.bd-chips .chip{border-radius:6px;padding:6px 12px;color:var(--muted)}
+.bd-chips .chip::before{content:none!important}
+.bd-chips .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:500}
+.bd-tools{gap:4px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.bd-tools button{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:6px 10px;border:0;border-radius:6px;font-size:12.5px;color:var(--muted);background:transparent}
+.bd-tools button:hover{color:var(--fg)}
+.bd-tools button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 0 0 1px var(--line-strong);font-weight:500}
+.bd-tools button[aria-pressed="true"] .ic{color:var(--accent)}
+.bd-sep{width:1px;align-self:stretch;margin:4px 2px;background:var(--line-strong)}
+.bd-tip b{color:var(--fg);font-weight:600}
+.bd-head .iconbtn{gap:6px}
+.bd-train .btn{gap:6px}
+
+/* Outils */
+.tl-item{gap:8px}
+.tl-ic{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.tl-go{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;color:var(--accent);margin-top:4px}
+
+/* replay : icônes vectorielles dans la barre d'outils et les messages */
+.rp-tool b .ic{margin:auto}
+.rp-msg .av{display:grid;place-items:center;color:var(--accent)}
+
+@media (max-width:640px){
+  .bd-tools{width:100%}.bd-tools button{flex:1;justify-content:center;padding:8px 4px}
+  .bd-tools button span{display:none}
+  .bd-sep{display:none}
+}
+.bd-tools button span{font-size:12.5px;line-height:1.2}
+.pn{background:var(--accent)!important;color:#fff!important;box-shadow:none!important;border-radius:6px}
+.xa-ladder .open{border-color:var(--accent)}
+.rp-guide{background:var(--surface)!important}
+.ac-sim{border-color:var(--line)}
+.lesson:hover{border-color:var(--line-strong)}

@@ -51,7 +51,7 @@ window.ATXauContent = window.ATXauContent || {};
 
   const Q = (q, a, ok, why) => ({ q, a, ok, why });
   X.ict = {
-    name: 'Parcours ICT', profName: 'Professeur ICT', avatar: '🦉', role: 'Enseigne et corrige uniquement selon la méthodologie ICT (Inner Circle Trader)',
+    name: 'Parcours ICT', profName: 'Professeur ICT', avatar: 'ICT', role: 'Enseigne et corrige uniquement selon la méthodologie ICT (Inner Circle Trader)',
     tagline: 'Structure, liquidité, FVG, order blocks, premium / discount, OTE, kill zones et sessions, appliqués à l\'or.',
     intro: `<p>Bonjour, je suis votre professeur ICT. Je vous enseigne la lecture du marché selon <b>ICT (Inner Circle Trader)</b> : le prix va chercher la <b>liquidité</b> (les ordres stop) puis rééquilibre les <b>inefficiences</b> (FVG), à des <b>heures précises</b>.</p>
       <p>Chaque chapitre vous montre le concept sur de <b>vraies bougies de l'or</b>, avec les cas qui ont marché et ceux qui ont échoué. Je ne mélange pas avec d'autres méthodes : si vous suivez aussi le parcours Umar, gardez les deux grilles de lecture séparées.</p>

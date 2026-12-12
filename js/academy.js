@@ -27,7 +27,7 @@
           '<button class="btn primary" data-open="live" type="button">Formation terminée : lancer l\'analyse guidée</button>'}
           <button class="btn" data-open="live" type="button">Analyse guidée en direct</button>
           <button class="btn" data-open="replay" type="button">Simulateur : trader et backtester</button>
-          <button class="btn" data-open="replay" data-guide="1" type="button">🎓 Suivre le professeur</button></div>
+          <button class="btn" data-open="replay" data-guide="1" type="button">Suivre le professeur</button></div>
       </div>
       <div class="ac-parts">
         <section class="card ac-part"><h3><span class="pn">1</span>Théorie express <small>≈ ${C.theory.reduce((s, x) => s + x.min, 0)} min</small></h3>

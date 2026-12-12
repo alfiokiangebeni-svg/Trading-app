@@ -13,7 +13,7 @@
   const Q = (q, a, ok, why) => ({ q, a, ok, why });
   const R = (t, s, v, at) => ({ t, s, v, at });
   X.umar = {
-    name: 'Parcours Umar Punjabi', profName: 'Professeur Umar', avatar: '🦅', role: 'Enseigne et corrige selon les principes publiés par Umar Punjabi, en séparant le documenté de l\'interprété',
+    name: 'Parcours Umar Punjabi', profName: 'Professeur Umar', avatar: 'UP', role: 'Enseigne et corrige selon les principes publiés par Umar Punjabi, en séparant le documenté de l\'interprété',
     tagline: 'Liquidité, range asiatique, pré-Londres, cassure de structure 5 min dans la première heure de Londres, stop sous le swing, objectif 1:2.',
     intro: `<p>Bonjour, je suis votre professeur pour la méthode d'<b>Umar Punjabi</b>. Son idée centrale sur l'or : <b>le prix a besoin de liquidité pour bouger</b>. Il construit un range en Asie, va chercher les stops d'un côté avant Londres, puis fait son vrai mouvement dans la <b>première heure de Londres</b>.</p>
       <p>Je ne vous enseigne que ce qu'il dit lui-même dans ses vidéos publiques, et je marque chaque règle : <span class="xa-tag up">Documenté</span> (avec le lien vers la minute de la vidéo), <span class="xa-tag warn">Interprétation pédagogique</span> ou <span class="xa-tag muted">Adaptation algorithmique</span>. Je ne mélange pas avec la méthode ICT.</p>`,

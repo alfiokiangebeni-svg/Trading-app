@@ -3,15 +3,15 @@
 (function () {
   'use strict';
   const items = [
-    ['trading', '📈', 'Alertes et analyse en direct', 'Or et bitcoin : signaux SMC / CRT / price action, backtest rapide, alertes en direct et calcul du risque.'],
-    ['news', '📅', 'Annonces économiques', 'Calendrier des annonces qui font bouger l\'or (NFP, CPI, FOMC…).'],
-    ['lab', '🧪', 'Labo · bot de recherche', 'Le bot Python qui teste les règles SMC / ICT sur des années de données.'],
-    ['foot', '⚽', 'Analyse football', 'Le bot d\'analyse des matchs.']
+    ['trading', 'chart', 'Alertes et analyse en direct', 'Or et bitcoin : signaux SMC / CRT / price action, backtest rapide, alertes en direct et calcul du risque.'],
+    ['news', 'calendar', 'Annonces économiques', 'Calendrier des annonces qui font bouger l\'or (NFP, CPI, FOMC…).'],
+    ['lab', 'flask', 'Labo · bot de recherche', 'Le bot Python qui teste les règles SMC / ICT sur des années de données.'],
+    ['foot', 'ball', 'Analyse football', 'Le bot d\'analyse des matchs.']
   ];
   function renderTools() {
     const root = document.getElementById('view-tools'); if (!root) return;
     root.innerHTML = `<div class="sec-h"><h2>Outils</h2><p>Les autres fonctions de l'application, toujours disponibles</p></div>
-      <div class="tl-grid">${items.map(([go, ic, t, d]) => `<a class="card tl-item" href="#${go}"><span class="tl-ic">${ic}</span><b>${t}</b><span class="sub">${d}</span></a>`).join('')}</div>`;
+      <div class="tl-grid">${items.map(([go, ic, t, d]) => `<a class="card tl-item" href="#${go}"><span class="tl-ic">${window.ATIcon(ic, 20)}</span><b>${t}</b><span class="sub">${d}</span><span class="tl-go">Ouvrir ${window.ATIcon('arrow', 14)}</span></a>`).join('')}</div>`;
   }
   let boardOn = false;
   window.addEventListener('at:view', e => {

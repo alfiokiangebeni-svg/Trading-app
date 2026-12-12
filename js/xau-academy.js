@@ -4,6 +4,7 @@
 window.ATXauAcad = (function () {
   'use strict';
   const C = () => window.ATXauContent, X = () => window.ATXau;
+  const LOCK = window.ATIcon ? window.ATIcon('lock', 14) : '—';
   const KEY = 'at:xau:v1', PASS_QUIZ = 0.75, EX_N = 3, EX_PASS = 2;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const css = n => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
@@ -43,14 +44,14 @@ window.ATXauAcad = (function () {
       ['2', 'Travail avec le professeur', l1 ? 'en développement (phase 3)' : 'débloqué après le niveau 1', false, false],
       ['3', 'Travail individuel supervisé', 'débloqué après le niveau 2', false, false],
       ['4', 'Examen et certification', 'débloqué après le niveau 3', false, false]];
-    return `<ol class="xa-ladder">${lv.map(([n, t, s, open, done]) => `<li class="${done ? 'done' : open ? 'open' : 'lock'}"><span class="n">${done ? '✓' : open ? n : '🔒'}</span><div><b>Niveau ${n} · ${t}</b><span class="sub">${s}</span></div></li>`).join('')}</ol>`;
+    return `<ol class="xa-ladder">${lv.map(([n, t, s, open, done]) => `<li class="${done ? 'done' : open ? 'open' : 'lock'}"><span class="n">${done ? '✓' : open ? n : LOCK}</span><div><b>Niveau ${n} · ${t}</b><span class="sub">${s}</span></div></li>`).join('')}</ol>`;
   }
 
   function trackPage(k) {
     const T = track(k), p = trackProg(k);
     const list = chapters(k).map((x, i) => { const s = S.ch[x.id], open = unlocked(k, i);
       return `<button class="lesson ${isDone(x.id) ? 'done' : ''} ${open ? '' : 'locked'}" ${open ? `data-open="${x.id}"` : 'disabled'} type="button">
-        <span class="ln-n">${isDone(x.id) ? '✓' : open ? i + 1 : '🔒'}</span><span class="ln-t">${esc(x.title)}</span>
+        <span class="ln-n">${isDone(x.id) ? '✓' : open ? i + 1 : LOCK}</span><span class="ln-t">${esc(x.title)}</span>
         <span class="ln-m">${s && (s.quiz || s.ex) && !s.done ? `quiz ${Math.round(s.quiz * 100)} % · ex ${s.ex}/${EX_N}` : x.min + ' min'}</span></button>`; }).join('');
     return `<div class="ac-nav"><button class="iconbtn" data-home type="button">← Académie</button><span class="sub">${esc(T.name)}</span></div>
       <div class="card xa-intro xa-${k}"><div class="xa-prof"><span class="xa-av big">${T.avatar}</span><div><b>${esc(T.profName)}</b><span class="sub">${esc(T.role)}</span></div></div>
@@ -175,7 +176,7 @@ window.ATXauAcad = (function () {
     if (route === 'ict' || route === 'umar') { root.innerHTML = trackPage(route); bindCommon(root, back); return; }
     const f = findCh(route);
     if (!f) { root.innerHTML = '<div class="card empty-card">Chapitre introuvable.</div>'; return; }
-    if (!unlocked(f.k, f.i)) { root.innerHTML = `<div class="ac-nav"><button class="iconbtn" data-back="${f.k}" type="button">← ${esc(track(f.k).name)}</button></div><div class="card empty-card">🔒 Validez d'abord le chapitre précédent : <b>${esc(chapters(f.k)[f.i - 1].title)}</b>.</div>`; bindCommon(root, back); return; }
+    if (!unlocked(f.k, f.i)) { root.innerHTML = `<div class="ac-nav"><button class="iconbtn" data-back="${f.k}" type="button">← ${esc(track(f.k).name)}</button></div><div class="card empty-card">${LOCK} Validez d'abord le chapitre précédent : <b>${esc(chapters(f.k)[f.i - 1].title)}</b>.</div>`; bindCommon(root, back); return; }
     root.innerHTML = chapterHTML(f.k, f.i, f.ch); bindCommon(root, back); bindChapter(root, f);
   }
   function bindCommon(root, back) {

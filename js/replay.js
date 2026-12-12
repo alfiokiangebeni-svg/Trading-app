@@ -972,7 +972,7 @@
     const el = R.root && R.root.querySelector('[data-rp="guide"]'); if (!el) return;
     const g = R.guide;
     if (!g) { el.innerHTML = `<h3>Suivre le professeur</h3><p class="sub">Le professeur choisit un marché au hasard et l'analyse avec toi, étape par étape, du hebdomadaire au 5 minutes. Tu coches chaque étape et tu vois ce qu'il trace sur le graphique.</p>
-      <button class="btn primary" type="button" data-g="start">🎓 Analyser un marché avec le professeur</button>`;
+      <button class="btn primary" type="button" data-g="start">Analyser un marché avec le professeur</button>`;
       el.querySelector('[data-g="start"]').onclick = startGuide; return; }
     el.innerHTML = `<h3>Analyse guidée · ${esc(SYM[R.sym].name)}</h3>
       <ol class="rp-steps">${GSTEPS.map((st, i) => { const done = g.done[i], cur = i === g.idx, run = cur && g.running;
@@ -1070,7 +1070,7 @@
     const sel = r.querySelector('[data-rp="period"]'); if (sel) sel.value = R.period;
   }
   const TB = [['cursor'], '|', ['HH'], ['HL'], ['LH'], ['LL'], '|', ['ob'], ['fvg'], ['mss'], '|', ['fib'], ['autofib', 'Fib', 'Fibonacci automatique (dernière jambe)', 'A'], '|', ['hline'], ['tline'], '|', ['erase'],
-    '|', ['magnet', '🧲', 'Aimant sur les mèches', 'M'], ['hide', '👁', 'Masquer / afficher les tracés', ''], ['undo', '↶', 'Annuler (Ctrl+Z)', ''], ['redo', '↷', 'Rétablir (Ctrl+Y)', ''],
+    '|', ['magnet', window.ATIcon ? window.ATIcon('magnet', 16) : 'M', 'Aimant sur les mèches', 'M'], ['hide', window.ATIcon ? window.ATIcon('eye', 16) : 'V', 'Masquer / afficher les tracés', ''], ['undo', '↶', 'Annuler (Ctrl+Z)', ''], ['redo', '↷', 'Rétablir (Ctrl+Y)', ''],
     ['full', '⛶', 'Plein écran', 'F'], ['clear', '✕', 'Tout effacer', ''],
     '|', ['fp', 'FP', 'Footprint order flow (vendeurs × acheteurs par niveau)', 'O'], ['delta', 'Δ', 'Delta et CVD (pression acheteurs / vendeurs)', 'D'], ['vp', 'VP', 'Profil de volume (POC, VAH, VAL)', 'V'], ['ofread', 'OF', 'Lecture order flow du professeur', '']];
   const KEYS = { cursor: 'Échap', hline: 'H', tline: 'T', fib: 'B', erase: 'E' };
@@ -1195,7 +1195,7 @@
   }
   function renderMsgs() {
     const el = R.root && R.root.querySelector('[data-rp="msgs"]'); if (!el) return;
-    el.innerHTML = R.msgs.slice(-30).map(m => `<div class="rp-msg ${m.kind}"><span class="av">🎓</span><div>${m.html}</div></div>`).join('');
+    el.innerHTML = R.msgs.slice(-30).map(m => `<div class="rp-msg ${m.kind}"><span class="av">${window.ATIcon ? window.ATIcon('cap', 16) : ''}</span><div>${m.html}</div></div>`).join('');
     el.scrollTop = el.scrollHeight;
   }
   function renderStats() {

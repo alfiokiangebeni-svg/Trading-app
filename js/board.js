@@ -10,11 +10,12 @@ window.ATBoard = (function () {
   const TFS = [['5m', '5 min'], ['15m', '15 min'], ['1h', '1 h'], ['4h', '4 h'], ['1d', 'Jour']];
   const SHOW = [['fvg', 'FVG', 'Zones de déséquilibre, avec la ligne pointillée du milieu (50 %)'], ['cisd', 'CISD', 'Changement de livraison : +CISD haussier, −CISD baissier'],
     ['struct', 'Structure', 'Points HH, HL, LH, LL confirmés'], ['ob', 'Order blocks', 'Dernière bougie opposée avant une cassure de structure'], ['hl', 'Haut / Bas', 'Plus haut et plus bas de la partie visible']];
-  const TOOLS = [['pan', '✋', 'Déplacer', 'Glissez pour faire défiler, pincez ou molette pour zoomer.'],
-    ['proj', '✏️', 'Projection', 'Dessinez au doigt le chemin que vous attendez, comme sur TradingView.'],
-    ['level', '―', 'Niveau', 'Touchez le graphique : une ligne horizontale est posée à ce prix.'],
-    ['zone', '▭', 'Zone', 'Glissez d\'un coin à l\'autre pour encadrer une zone (FVG, OB, range…).'],
-    ['erase', '⌫', 'Gomme', 'Touchez un dessin pour le supprimer.']];
+  const I = (n, s) => window.ATIcon ? window.ATIcon(n, s) : '';
+  const TOOLS = [['pan', 'move', 'Déplacer', 'Glissez pour faire défiler, pincez ou molette pour zoomer.'],
+    ['proj', 'pencil', 'Projection', 'Dessinez au doigt le chemin que vous attendez, comme sur TradingView.'],
+    ['level', 'level', 'Niveau', 'Touchez le graphique : une ligne horizontale est posée à ce prix.'],
+    ['zone', 'zone', 'Zone', 'Glissez d\'un coin à l\'autre pour encadrer une zone (FVG, OB, range…).'],
+    ['erase', 'eraser', 'Gomme', 'Touchez un dessin pour le supprimer.']];
   const st = loadS();
   function loadS() { const d = { tf: '1h', show: { fvg: true, cisd: true, struct: false, ob: false, hl: true }, bw: true, draw: {} };
     try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); return Object.assign(d, s, { show: Object.assign(d.show, s.show || {}) }); } catch (e) { return d; } }
@@ -24,23 +25,23 @@ window.ATBoard = (function () {
   function html() {
     return `<div class="bd">
       <div class="bd-head"><div><h2>Tableau d'analyse</h2><p class="sub">Or (XAUUSD) · bougies réelles · tracés SMC / ICT automatiques et vos dessins</p></div>
-        <button class="iconbtn" type="button" data-b="help">❔ Mode d'emploi</button></div>
+        <button class="iconbtn" type="button" data-b="help">${I('help', 16)}Mode d'emploi</button></div>
       <div class="card bd-help" data-b="helpbox" hidden><ol>
         <li><b>Choisissez l'unité de temps</b> (5 min à Jour).</li>
         <li><b>Allumez les tracés</b> qui vous intéressent : FVG, CISD, structure… Un toucher les allume ou les éteint.</li>
-        <li><b>Dessinez</b> : choisissez un outil, puis touchez ou glissez sur le graphique. Revenez sur ✋ <b>Déplacer</b> pour faire défiler.</li>
-        <li><b>Entraînez-vous</b> : « 🎲 Cacher la suite » vous place à une date au hasard. Dessinez votre projection, puis révélez les bougies avec ▶ et comparez.</li></ol>
+        <li><b>Dessinez</b> : choisissez un outil, puis touchez ou glissez sur le graphique. Revenez sur <b>Déplacer</b> pour faire défiler.</li>
+        <li><b>Entraînez-vous</b> : « Cacher la suite » vous place à une date au hasard. Dessinez votre projection, puis révélez les bougies une à une et comparez.</li></ol>
         <p class="sub">Vos dessins sont gardés sur cet appareil, pour chaque unité de temps.</p></div>
       <div class="card bd-bar">
         <div class="bd-grp"><span class="lbl">Unité</span><div class="seg" data-b="tf">${TFS.map(([k, t]) => `<button type="button" data-tf="${k}">${t}</button>`).join('')}</div></div>
         <div class="bd-grp"><span class="lbl">Tracés auto</span><div class="bd-chips" data-b="show">${SHOW.map(([k, t, d]) => `<button type="button" class="chip" data-s="${k}" title="${esc(d)}">${t}</button>`).join('')}</div></div>
-        <div class="bd-grp"><span class="lbl">Dessin</span><div class="bd-tools" data-b="tools">${TOOLS.map(([k, i, t]) => `<button type="button" data-tool="${k}"><span>${i}</span>${t}</button>`).join('')}
-          <button type="button" data-b="undo"><span>↶</span>Annuler</button><button type="button" data-b="clear"><span>🗑</span>Tout effacer</button></div></div>
+        <div class="bd-grp"><span class="lbl">Dessin</span><div class="bd-tools" data-b="tools">${TOOLS.map(([k, i, t]) => `<button type="button" data-tool="${k}" title="${esc(t)}">${I(i)}<span>${t}</span></button>`).join('')}
+          <span class="bd-sep"></span><button type="button" data-b="undo" title="Annuler">${I('undo')}<span>Annuler</span></button><button type="button" data-b="clear" title="Tout effacer">${I('trash')}<span>Effacer</span></button></div></div>
       </div>
       <p class="bd-tip" data-b="tip"></p>
       <div class="card bd-chartcard"><div class="bd-chart"><div class="bd-c"></div><canvas class="bd-ov"></canvas></div>
-        <div class="bd-train"><button class="btn" type="button" data-b="hide">🎲 Cacher la suite</button>
-          <span data-b="trainctl" hidden><button class="btn" type="button" data-b="step" data-n="1">▶ 1 bougie</button><button class="btn" type="button" data-b="step" data-n="10">⏩ 10 bougies</button>
+        <div class="bd-train"><button class="btn" type="button" data-b="hide">${I('shuffle', 16)}<span>Cacher la suite</span></button>
+          <span data-b="trainctl" hidden><button class="btn" type="button" data-b="step" data-n="1">${I('play', 14)}1 bougie</button><button class="btn" type="button" data-b="step" data-n="10">${I('ffwd', 14)}10 bougies</button>
           <button class="btn" type="button" data-b="live">Tout montrer</button></span>
           <span class="sub" data-b="trainlbl"></span>
           <label class="bd-bw"><input type="checkbox" data-b="bw"> Bougies noir et blanc</label></div></div>
@@ -70,9 +71,9 @@ window.ATBoard = (function () {
     q('tf').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tf === st.tf)));
     q('show').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(!!st.show[b.dataset.s])));
     q('tools').querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === M.tool)));
-    const t = TOOLS.find(x => x[0] === M.tool); q('tip').innerHTML = `<b>${t[1]} ${t[2]}</b> · ${t[3]}`;
+    const t = TOOLS.find(x => x[0] === M.tool); q('tip').innerHTML = `<b>${t[2]}</b> — ${t[3]}`;
     M.ov.style.pointerEvents = M.tool === 'pan' ? 'none' : 'auto'; M.ov.style.cursor = M.tool === 'pan' ? '' : 'crosshair';
-    q('trainctl').hidden = !M.train; q('hide').textContent = M.train ? '🎲 Autre date au hasard' : '🎲 Cacher la suite';
+    q('trainctl').hidden = !M.train; q('hide').querySelector('span').textContent = M.train ? 'Autre date au hasard' : 'Cacher la suite';
     q('trainlbl').textContent = M.train ? `Entraînement : ${M.rows.length - M.n} bougies cachées. Dessinez votre projection puis révélez.` : '';
     root.classList.toggle('bd-training', M.train);
   }
