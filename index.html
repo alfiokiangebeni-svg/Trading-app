@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Alerte Trading</title>
+<title>Académie SMC &amp; ICT</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,7 +265,7 @@ footer{font-size:11.5px;color:var(--faint);line-height:1.6;max-width:100ch}
 .tabbar{display:none}
 @media (max-width:760px){
   :root{--nav-h:64px}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));padding:6px max(6px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-right,0px));background:var(--surface);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-top:1px solid var(--line)}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));padding:6px max(6px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-right,0px));background:var(--surface);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-top:1px solid var(--line)}
   .tabbar a{display:grid;justify-items:center;align-content:center;gap:3px;font-size:10.5px;font-weight:500;color:var(--muted);text-decoration:none;border-radius:12px}
   .tabbar a[aria-current="true"]{color:var(--accent)}
   .tabbar a[aria-current="true"] svg{filter:drop-shadow(0 0 6px rgba(242,193,78,.7))}
@@ -302,7 +302,7 @@ footer{font-size:11.5px;color:var(--faint);line-height:1.6;max-width:100ch}
     <div class="top-in">
       <div class="brand">
         <span class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 17V10M5 8V6M12 20V8M12 6V4M19 15V9M19 17v2" stroke="#1a1200" stroke-width="2" stroke-linecap="round"/><rect x="3" y="10" width="4" height="7" rx="1" fill="#1a1200"/><rect x="10" y="8" width="4" height="10" rx="1" fill="#1a1200"/><rect x="17" y="9" width="4" height="6" rx="1" fill="#1a1200" opacity=".55"/></svg></span>
-        <div><h1>Alerte <span>Trading</span></h1><p>Or · Bitcoin — SMC · CRT · Price Action</p></div>
+        <div><h1>Académie <span>SMC &amp; ICT</span></h1><p>Formation trading sur l'or — théorie, tableau d'analyse, backtest</p></div>
       </div>
       <div class="tickers" id="tickers">
         <button class="tick" type="button" data-sym="XAU/USD"><span class="tn">OR</span><b id="tk-XAU">—</b><em id="tkc-XAU"></em></button>
@@ -313,7 +313,7 @@ footer{font-size:11.5px;color:var(--faint);line-height:1.6;max-width:100ch}
       <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true">Son : activé</button>
       <button class="iconbtn" id="themeBtn" type="button" aria-label="Changer de thème" title="Choisir le thème"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 1.7a6.3 6.3 0 010 12.6z" fill="currentColor"/></svg></button>
       <nav class="topnav" aria-label="Sections">
-        <a href="#trading" data-go="trading">Trading</a><a href="#news" data-go="news">Annonces</a><a href="#foot" data-go="foot">Football</a><a href="#academy" data-go="academy">Académie</a><a href="#lab" data-go="lab">Labo</a>
+        <a href="#academy" data-go="academy" data-nav="academy">Académie</a><a href="#board" data-go="board" data-nav="board">Tableau</a><a href="#academy/replay" data-go="academy/replay" data-nav="backtest">Backtest</a><a href="#tools" data-go="tools" data-nav="tools">Outils</a>
       </nav>
       <button class="iconbtn gold" id="installBtn" type="button" hidden><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v8M3.5 5.5L7 9l3.5-3.5M2 12h10" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Installer</button>
     </div>
@@ -431,15 +431,16 @@ footer{font-size:11.5px;color:var(--faint);line-height:1.6;max-width:100ch}
   <section class="view" id="view-foot" hidden></section>
   <section class="view" id="view-academy" hidden></section>
   <section class="view" id="view-lab" hidden></section>
+  <section class="view" id="view-board" hidden></section>
+  <section class="view" id="view-tools" hidden></section>
 </div>
 <div class="toast" id="toast" aria-live="polite"></div>
 <div class="viewer" id="viewer" hidden><div class="viewer-bar"><b id="viewerTitle"></b><button class="iconbtn" type="button" id="viewerClose">Fermer ✕</button></div><iframe id="viewerFrame" title="Rapport"></iframe></div>
 <nav class="tabbar" id="tabbar" aria-label="Sections">
-  <a href="#trading" data-go="trading"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Trading</a>
-  <a href="#news" data-go="news"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Annonces</a>
-  <a href="#foot" data-go="foot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 7.5l3.8 2.8-1.4 4.4H9.6L8.2 10.3zM12 3v4.5M20.6 9.7l-4.8.6M17.3 19.4l-2.9-4.7M6.7 19.4l2.9-4.7M3.4 9.7l4.8.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>Football</a>
-  <a href="#academy" data-go="academy"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z M6.5 11v5c2.5 2.3 8.5 2.3 11 0v-5M21.5 9v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Académie</a>
-  <a href="#lab" data-go="lab"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 006 21h12a1.6 1.6 0 001.5-2.5L14 9V3M7.5 15h9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Labo</a>
+  <a href="#academy" data-go="academy" data-nav="academy"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z M6.5 11v5c2.5 2.3 8.5 2.3 11 0v-5M21.5 9v6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>Académie</a>
+  <a href="#board" data-go="board" data-nav="board"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="7" y="9" width="3" height="6" rx=".6" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="13" y="6" width="3" height="7" rx=".6" fill="currentColor"/><path d="M8 18c4-1 8-5 11-12" stroke="currentColor" stroke-width="1.4" fill="none" stroke-dasharray="2 2"/></svg>Tableau</a>
+  <a href="#academy/replay" data-go="academy/replay" data-nav="backtest"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor"/></svg>Backtest</a>
+  <a href="#tools" data-go="tools" data-nav="tools"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 00-5 5L4 16l4 4 5.5-5.5a4 4 0 005-5l-2.5 2.5-2.5-.5-.5-2.5z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg>Outils</a>
 </nav>
 
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -1196,7 +1197,7 @@ function setTheme(id){const t=THEMES.find(x=>x[0]===id)||THEMES[0];document.docu
   setTheme(document.documentElement.dataset.theme||'dark');})();
 let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('#installBtn').hidden=false;});
-window.addEventListener('appinstalled',()=>{$('#installBtn').hidden=true;toast('Alerte Trading est installée.');});
+window.addEventListener('appinstalled',()=>{$('#installBtn').hidden=true;toast('L\'Académie SMC & ICT est installée.');});
 $('#installBtn').addEventListener('click',async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice;}catch(e){}installEvt=null;$('#installBtn').hidden=true;});
 const isNative=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())||/Electron/.test(navigator.userAgent);
 if(isNative){const a=$('#appsSec');if(a){a.hidden=true;a.nextElementSibling.hidden=true;}}
@@ -1207,12 +1208,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="bot/rep
 $('#viewerClose').addEventListener('click',()=>{$('#viewer').hidden=true;$('#viewerFrame').src='about:blank';});
 
 /* ---------- sections (Trading, Annonces, Football, Académie, Labo) ---------- */
-const VIEWS=['trading','news','foot','academy','lab'];
+const VIEWS=['academy','board','tools','trading','news','foot','lab'];
 function go(route){
-  let v=(route||'').split('/')[0];if(!VIEWS.includes(v))v='trading';
+  let v=(route||'').split('/')[0];if(!VIEWS.includes(v))v='academy';
   const same=document.body.dataset.view===v;document.body.dataset.view=v;
   for(const x of VIEWS){const el=$('#view-'+x);if(el)el.hidden=x!==v;}
-  $$('[data-go]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.go===v)));
+  const nav=/^academy\/replay/.test(route||'')?'backtest':['trading','news','foot','lab'].includes(v)?'tools':v;
+  $$('[data-nav]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.nav===nav)));
   window.dispatchEvent(new CustomEvent('at:view',{detail:v}));
   if(v==='trading')requestAnimationFrame(()=>{drawOverlay();drawEquityLast();});
   if(!same)window.scrollTo(0,0);
@@ -1235,7 +1237,7 @@ window.AT={
   lib:{findSwings,marketStructure,orderBlocks,fairValueGaps,atrArr,aggregate,emaArr,TF_SEC,SYMS,fp:(x,sym)=>fp(x,sym)},
   sizing:(e,sl)=>sizing(e,sl), symbols:SYMS, refreshSignal:()=>{if(S.analysis)renderSignal();}
 };
-go(location.hash.slice(1)||'trading');
+go(location.hash.slice(1)||'academy');
 if('serviceWorker' in navigator&&!isNative&&/^https?:$/.test(location.protocol)&&!window.claude){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 
 /* ---------- boot ---------- */
@@ -1256,6 +1258,8 @@ loadData();
 <script src="js/xau-content-umar.js" defer></script>
 <script src="js/xau-academy.js" defer></script>
 <script src="js/academy.js" defer></script>
+<script src="js/board.js" defer></script>
+<script src="js/tools.js" defer></script>
 <script src="js/lab.js" defer></script>
 </body>
 </html>

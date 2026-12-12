@@ -395,3 +395,47 @@ body.rp-noscroll{overflow:hidden}
 @media (max-width:900px){.xa-tracks,.xa-grid,.xa-wl{grid-template-columns:minmax(0,1fr)}.xa-chart{height:300px}}
 @media (max-width:520px){.xa-eval{grid-template-columns:minmax(0,1fr)}.xa-toc{top:0}}
 .xa-ch .ac-svgs{grid-template-columns:repeat(auto-fill,minmax(260px,440px))}
+
+/* ---------- Académie SMC & ICT : Outils et Tableau d'analyse ---------- */
+body:not([data-view="trading"]) #liveBtn,body:not([data-view="trading"]) #soundBtn{display:none}
+.tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.tl-item{display:grid;gap:6px;padding:18px;text-decoration:none;color:inherit}
+.tl-item:hover{border-color:var(--accent)}
+.tl-ic{font-size:26px}
+.bd{display:grid;gap:12px}
+.bd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bd-head h2{font-family:var(--font-display);font-size:22px;margin:0}.bd-head .sub{margin:4px 0 0}
+.bd-help{padding:14px 18px}.bd-help ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.bd-bar{padding:12px;display:grid;gap:10px}
+.bd-grp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bd-grp .lbl{min-width:84px}
+.bd-chips,.bd-tools{display:flex;flex-wrap:wrap;gap:6px}
+.bd-chips .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.bd-chips .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg);font-weight:600}
+.bd-chips .chip[aria-pressed="true"]::before{content:'✓ '}
+.bd-tools button{display:grid;justify-items:center;gap:2px;min-width:64px;padding:7px 8px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--fg);font:inherit;font-size:11.5px;cursor:pointer}
+.bd-tools button span{font-size:17px;line-height:1}
+.bd-tools button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1a1200;font-weight:600}
+.bd-tip{margin:0;font-size:13px;color:var(--muted)}
+.bd-chartcard{padding:0;overflow:hidden}
+.bd-chart{position:relative;height:clamp(380px,64vh,680px);background:#fff;touch-action:pan-y}
+.bd-c{position:absolute;inset:0}
+.bd-ov{position:absolute;inset:0;z-index:3;touch-action:none}
+.bd-train{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.bd-train [data-b="trainctl"]{display:inline-flex;gap:8px;flex-wrap:wrap}
+.bd-train [data-b="trainctl"][hidden]{display:none}
+.bd-bw{margin-left:auto;font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.bd-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.bd-legend span{display:flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:18px;height:10px;border-radius:2px}
+.lg.fvg{background:rgba(76,175,80,.3);border-top:2px dashed rgba(156,39,176,.8)}
+.lg.cisd{height:0;border-top:2px solid #131722}
+.lg.ob{background:rgba(41,98,255,.18);border:1px solid rgba(41,98,255,.6)}
+.lg.proj{height:0;border-top:2px solid #2962ff}
+@media (max-width:640px){.bd-grp .lbl{min-width:0;width:100%}.bd-tools button{min-width:56px;flex:1}.bd-chart{height:62vh}.bd-bw{margin-left:0}}
+.xa-path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.xa-path a{display:grid;gap:4px;height:100%;box-sizing:border-box;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:inherit;text-decoration:none;position:relative}
+.xa-path a:hover{border-color:var(--accent)}
+.xa-path .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#1a1200;font-weight:700;font-size:13px}
+.xa-path em{font-style:normal;font-size:11.5px;color:var(--accent)}
+@media (max-width:820px){.xa-path{grid-template-columns:repeat(2,minmax(0,1fr))}}

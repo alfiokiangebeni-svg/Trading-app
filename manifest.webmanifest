@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Alerte Trading — Or & Bitcoin",
-  "short_name": "Alerte Trading",
+  "name": "Académie SMC & ICT — formation trading",
+  "short_name": "Académie SMC",
   "description": "Analyse XAU/USD et BTC/USD en SMC, CRT et Price Action : signaux scalping et day trading, backtest, risque 1 à 2 %.",
   "lang": "fr",
   "start_url": "./index.html",

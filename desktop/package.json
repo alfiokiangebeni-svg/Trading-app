@@ -1,8 +1,8 @@
 {
   "name": "alerte-trading-desktop",
   "productName": "Alerte Trading",
-  "version": "2.6.0",
-  "description": "Alerte Trading pour PC : analyse Or et Bitcoin (SMC, CRT, Price Action).",
+  "version": "2.7.0",
+  "description": "Académie SMC & ICT pour PC : formation trading sur l'or, tableau d'analyse et backtest.",
   "author": {
     "name": "Alerte Trading",
     "email": "alerte-trading@users.noreply.github.com"
@@ -54,7 +54,7 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "Alerte Trading"
+      "shortcutName": "Académie SMC & ICT"
     },
     "mac": {
       "target": [

@@ -152,6 +152,42 @@ window.ATXau = (function () {
     });
     return pick(out);
   };
+  /* CISD (Change in State of Delivery) : le prix clôture au-delà de l'OUVERTURE de la série de bougies qui a livré le
+     dernier mouvement. Série haussière (clôtures > ouvertures) puis clôture sous l'ouverture de sa 1re bougie = −CISD (baissier) ;
+     série baissière puis clôture au-dessus de l'ouverture de sa 1re bougie = +CISD (haussier).
+     Adaptation de l'app : la série doit faire l'extrême des 20 dernières bougies, et la clôture doit arriver dans les 12 bougies. */
+  function cisdList(c, atr) {
+    const out = []; let s = 0;
+    for (let i = 1; i < c.length; i++) {
+      const d = Math.sign(c[i].c - c[i].o); if (!d) continue;
+      // fin d'une série : la bougie i est de couleur opposée à la précédente série
+      let e = i - 1; while (e > 0 && Math.sign(c[e].c - c[e].o) === 0) e--;
+      const pd = Math.sign(c[e].c - c[e].o); if (!pd || pd === d) continue;
+      s = e; while (s > 0 && Math.sign(c[s - 1].c - c[s - 1].o) === pd) s--;
+      const lvl = c[s].o; let ext = s; for (let j = s; j <= e; j++) if (pd === 1 ? c[j].h > c[ext].h : c[j].l < c[ext].l) ext = j;
+      let isExt = true; for (let j = Math.max(0, ext - 20); j < ext; j++) if (pd === 1 ? c[j].h > c[ext].h : c[j].l < c[ext].l) { isExt = false; break; }
+      if (!isExt) continue;
+      // clôture de l'autre côté de l'ouverture de la série, dans les 12 bougies
+      let k = -1; for (let j = i; j < Math.min(c.length, e + 13); j++) { if (pd === 1 ? c[j].h > c[ext].h : c[j].l < c[ext].l) break; if (pd === 1 ? c[j].c < lvl : c[j].c > lvl) { k = j; break; } }
+      if (k < 0) continue;
+      if (out.length && out[out.length - 1].s === s) continue;
+      out.push({ dir: -pd, lvl, s, e, ext, k, t0: c[s].t, t: c[k].t, extP: pd === 1 ? c[ext].h : c[ext].l, a: atr ? atr[k] : 0 });
+    }
+    return out;
+  }
+  D.cisd = (c) => { const P = prep(c, 3);
+    return pick(cisdList(c, P.atr).map(x => { const a = P.atr[x.k], sl = x.extP - x.dir * a * 0.1;
+      const swept = (x.dir === 1 ? P.sw.ls : P.sw.hs).filter(s => s.conf <= x.ext && s.i < x.ext && s.i > x.ext - 60).some(s => x.dir === 1 ? x.extP < s.p : x.extP > s.p);
+      const tr = trade(c, x.k, x.dir, x.lvl, sl, { limit: true, fillMax: 20 });
+      const nm = x.dir === 1 ? '+CISD' : '−CISD';
+      return { k: x.k, ...win(c, x.s - 60, x.k + 50), cut: c[x.k].t, trade: tr, atr: a,
+        title: `${nm} ${x.dir === 1 ? 'haussier' : 'baissier'} · ${fday(c[x.k].t, NY)} ${fhm(c[x.k].t, NY)}`,
+        text: `La série de bougies ${x.dir === 1 ? 'baissières' : 'haussières'} qui a fait ${x.dir === 1 ? 'le creux' : 'le sommet'} (${f2(x.extP)}) a ouvert à <b>${f2(x.lvl)}</b>. La bougie de ${fhm(c[x.k].t, NY)} clôture ${x.dir === 1 ? 'au-dessus' : 'en dessous'} (${f2(c[x.k].c)}) : la « livraison » du prix change de sens, c'est un <b>${nm}</b>. ${swept ? 'Le ' + (x.dir === 1 ? 'creux' : 'sommet') + ' venait de prendre la liquidité d\'un swing précédent : signal de meilleure qualité.' : 'Pas de prise de liquidité nette juste avant : signal plus fragile.'} Entrée au retour sur le niveau CISD, stop au-delà de l'extrême, objectif 2R.`,
+        ann: { lines: [{ p: x.lvl, label: nm, col: x.dir === 1 ? 'bull' : 'bear', t1: x.t0, t2: c[Math.min(c.length - 1, x.k + 8)].t }],
+          marks: [{ t: c[x.ext].t, pos: x.dir === 1 ? 'below' : 'above', text: swept ? 'sweep' : (x.dir === 1 ? 'creux' : 'sommet'), col: 'accent' }] },
+        ex: { type: 'price', p: x.lvl, tol: a * 0.35, q: `La dernière bougie vient de clôturer ${x.dir === 1 ? 'au-dessus' : 'en dessous'} d'un niveau clé. Cliquez sur le niveau CISD : l'ouverture de la première bougie de la série qui a fait ${x.dir === 1 ? 'le creux' : 'le sommet'}.` } };
+    }).filter(o => o.trade));
+  };
   function liqOcc(c, side, eq) { // side 1 = BSL (au-dessus), -1 = SSL (en dessous)
     const P = prep(c, 3), arr = side === 1 ? P.sw.hs : P.sw.ls, out = [];
     for (let a = 0; a < arr.length; a++) {
@@ -474,5 +510,5 @@ window.ATXau = (function () {
     memo[id].catch(() => { delete memo[id]; });
     return memo[id];
   }
-  return { load, occurrences, stats, fday, fhm, lmin, NY, LDN, LABEL, NOTE, UM, keys: Object.keys(ALL) };
+  return { load, cisdList, occurrences, stats, fday, fhm, lmin, NY, LDN, LABEL, NOTE, UM, keys: Object.keys(ALL) };
 })();

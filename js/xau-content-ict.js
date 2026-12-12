@@ -38,6 +38,12 @@ window.ATXauContent = window.ATXauContent || {};
       <text x="40" y="126" class="lb">À 1:2, il suffit de 34 % de réussite pour couvrir les pertes (hors frais)</text></svg>`,
     range: `<svg viewBox="0 0 320 150" class="schema"><rect x="20" y="40" width="200" height="70" class="zone fvg"/><text x="24" y="34" class="lb accent">consolidation : extrêmes « évidents »</text>
       <polyline points="20,100 50,45 80,105 110,42 140,108 170,44 200,106 230,130 250,90 290,60" class="ln"/><text x="210" y="146" class="lb accent">sweep du bas</text></svg>`,
+    cisd: `<svg viewBox="0 0 320 160" class="schema"><g class="cdl"><line x1="40" y1="100" x2="40" y2="140"/><rect x="33" y="108" width="14" height="24" class="b"/></g>
+      <g class="cdl"><line x1="70" y1="70" x2="70" y2="115"/><rect x="63" y="78" width="14" height="30" class="b"/></g><g class="cdl"><line x1="100" y1="40" x2="100" y2="85"/><rect x="93" y="48" width="14" height="30" class="b"/></g>
+      <g class="cdl"><line x1="130" y1="22" x2="130" y2="60"/><rect x="123" y="30" width="14" height="20" class="b"/></g><g class="cdl"><line x1="160" y1="35" x2="160" y2="80"/><rect x="153" y="42" width="14" height="22" class="r"/></g>
+      <g class="cdl"><line x1="190" y1="60" x2="190" y2="140"/><rect x="183" y="66" width="14" height="66" class="r"/></g>
+      <line x1="33" y1="132" x2="300" y2="132" stroke="var(--bear)" stroke-width="1.6"/><text x="230" y="126" class="lb down">−CISD</text>
+      <text x="20" y="152" class="lb">ouverture de la série</text><text x="200" y="152" class="lb down">clôture dessous</text><text x="135" y="16" class="lb accent">sommet</text></svg>`,
     disp: `<svg viewBox="0 0 320 150" class="schema"><g class="cdl"><line x1="60" y1="95" x2="60" y2="130"/><rect x="52" y="100" width="16" height="22" class="r"/></g>
       <g class="cdl"><line x1="100" y1="25" x2="100" y2="125"/><rect x="92" y="32" width="16" height="85" class="b"/></g><g class="cdl"><line x1="140" y1="15" x2="140" y2="55"/><rect x="132" y="20" width="16" height="25" class="b"/></g>
       <rect x="70" y="55" width="240" height="38" class="zone fvg"/><text x="200" y="78" class="lb accent">FVG laissé</text><text x="110" y="145" class="lb">bougie de déplacement</text></svg>`
@@ -52,7 +58,8 @@ window.ATXauContent = window.ATXauContent || {};
       <p class="sub">Les définitions sont celles de l'enseignement public d'ICT. Les seuils chiffrés (taille d'un FVG, nombre de bougies d'un swing…) sont des choix de l'app pour pouvoir détecter les cas automatiquement.</p>`,
     chapters: []
   };
-  const ch = (o) => X.ict.chapters.push(Object.assign({ id: 'ict-' + String(X.ict.chapters.length + 1).padStart(2, '0') }, o));
+  let nId = 0; // identifiants fixes : un chapitre inséré (id explicite) ne décale pas la progression enregistrée des autres
+  const ch = (o) => X.ict.chapters.push(Object.assign({ id: o.id || 'ict-' + String(++nId).padStart(2, '0') }, o));
 
   ch({ title: 'Market Structure', min: 5, eng: 'structure', tf: '15m', svg: ['structure'],
     body: `<p>La <b>structure de marché</b> est la suite des sommets (<i>highs</i>) et des creux (<i>lows</i>) significatifs. En tendance haussière, chaque sommet dépasse le précédent (<b>HH</b>, higher high) et chaque creux reste au-dessus du précédent (<b>HL</b>, higher low). En tendance baissière : <b>LH</b> (lower high) et <b>LL</b> (lower low).</p>
@@ -107,6 +114,21 @@ window.ATXauContent = window.ATXauContent || {};
       Q('Où se fait l\'entrée ICT classique après un MSS ?', ['Au retour dans le FVG du déplacement', 'Au plus haut du déplacement', 'Au hasard'], 0, 'Le FVG est la zone de rééquilibrage.'),
       Q('Où se place le stop ?', ['Au-delà de l\'extrême de la prise de liquidité', 'Au milieu du FVG', 'Il n\'y a pas de stop'], 0, 'Si l\'extrême est repris, l\'idée est fausse.'),
       Q('Une cassure de structure sans prise de liquidité préalable est :', ['Un simple CHoCH', 'Un MSS parfait', 'Un order block'], 0, 'La liquidité manque.')] });
+
+  ch({ id: 'ict-cisd', title: 'Change in State of Delivery (CISD)', min: 5, eng: 'cisd', tf: '15m', svg: ['cisd'],
+    body: `<p>Le <b>CISD</b> (Change in State of Delivery, « changement d'état de livraison ») est le signal le plus rapide de retournement dans l'enseignement récent d'ICT. Il ne regarde pas les swings mais les <b>bougies qui ont livré le dernier mouvement</b>.</p>
+      <p><b>−CISD (baissier)</b> : le prix monte avec une série de bougies haussières jusqu'au sommet. Repérez l'<b>ouverture de la première bougie de cette série</b>. Dès qu'une bougie <b>clôture en dessous</b>, la livraison acheteuse est terminée : le prix livre maintenant à la baisse.</p>
+      <p><b>+CISD (haussier)</b> : symétrique. Série de bougies baissières jusqu'au creux, puis clôture <b>au-dessus de l'ouverture</b> de la première bougie de la série.</p>
+      <p>Le CISD arrive souvent <b>avant</b> le MSS : c'est un avertissement précoce. Il est plus fiable juste après une <b>prise de liquidité</b> (sweep d'un sommet ou d'un creux) et pendant une kill zone. Sur le graphique, on trace une ligne à l'ouverture de la série, notée +CISD ou −CISD, et on attend souvent le retour du prix vers ce niveau ou vers le FVG laissé par le mouvement.</p>
+      <p class="sub">Définition telle qu'elle est enseignée publiquement par ICT et reprise par les indicateurs « CISD » de TradingView. Adaptations de l'app : la série doit faire l'extrême des 20 dernières bougies, la clôture doit venir dans les 12 bougies, entrée au retour sur le niveau, stop au-delà de l'extrême, objectif 2R.</p>`,
+    keys: ['Niveau CISD = ouverture de la 1re bougie de la série qui a fait le sommet (ou le creux).', 'Clôture au-delà de ce niveau = changement de livraison.', 'Meilleur après une prise de liquidité, en kill zone.', 'Souvent plus tôt que le MSS, donc moins confirmé.'],
+    win: 'Sweep du sommet de Londres, puis clôture 15 min sous l\'ouverture de la série haussière (−CISD) : retour sur le niveau, vente, objectif 2R atteint.',
+    lose: '−CISD au milieu d\'un range, sans prise de liquidité, contre la tendance 1 h : le prix repart au-dessus du sommet et touche le stop.',
+    mistakes: ['Prendre l\'ouverture de la dernière bougie au lieu de la première bougie de la série.', 'Utiliser une mèche qui dépasse au lieu d\'une clôture.', 'Trader chaque CISD sans prise de liquidité ni contexte de structure.', 'Confondre CISD et MSS : le CISD n\'exige pas de casser un swing.'],
+    quiz: [Q('Le niveau d\'un −CISD est :', ['L\'ouverture de la première bougie de la série haussière qui a fait le sommet', 'Le plus haut du sommet', 'La clôture de la dernière bougie'], 0, 'On mesure l\'endroit d\'où la livraison haussière est partie.'),
+      Q('Qu\'est-ce qui confirme le CISD ?', ['Une clôture au-delà du niveau', 'Une mèche qui touche le niveau', 'Un croisement de moyennes'], 0, 'Clôture, pas mèche.'),
+      Q('Par rapport au MSS, le CISD est :', ['Plus précoce, donc moins confirmé', 'Toujours plus fiable', 'Identique'], 0, 'Il n\'attend pas la cassure d\'un swing.'),
+      Q('Quand un CISD a-t-il le plus de valeur ?', ['Juste après une prise de liquidité, en kill zone', 'Au milieu d\'un range calme', 'Le dimanche soir'], 0, 'Liquidité prise + heure = contexte ICT.')] });
 
   ch({ title: 'Buy Side Liquidity (BSL)', min: 4, eng: 'bsl', tf: '15m', svg: ['sweep'],
     body: `<p>La <b>Buy Side Liquidity</b> est l'ensemble des ordres d'<b>achat</b> qui dorment <b>au-dessus</b> des sommets : stops des vendeurs (un stop de vente se déclenche en achetant) et ordres d'achat sur cassure.</p>

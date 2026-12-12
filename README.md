@@ -1,3 +1,7 @@
+# Académie SMC & ICT (anciennement Alerte Trading)
+
+Plateforme de formation au trading de l'or : parcours ICT et Umar Punjabi, **tableau d'analyse** (FVG avec ligne 50 %, +CISD / −CISD, structure, order blocks, Haut / Bas, dessins et projections, mode entraînement à suite cachée) et simulateur de backtest. Les anciens outils (alertes or / bitcoin, annonces, football, labo) restent disponibles dans **Outils**.
+
 # Alerte Trading
 
 Application web d'analyse du marché **Or (XAU/USD)** et **Bitcoin (BTC/USD)**. Le bot lit le marché selon trois méthodes — **SMC**, **CRT** et **Price Action** — repère les opportunités en **scalping** et en **day trading**, calcule la taille de position pour un risque de **1 à 2 %** et permet de **backtester** chaque stratégie.

@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  APP_VERSION: 2.6.0
+  APP_VERSION: 2.7.0
 
 jobs:
   android:
@@ -90,12 +90,12 @@ jobs:
         with:
           tag_name: v${{ env.APP_VERSION }}
           target_commitish: ${{ github.sha }}
-          name: Alerte Trading ${{ env.APP_VERSION }}
+          name: Académie SMC & ICT ${{ env.APP_VERSION }}
           make_latest: true
           overwrite_files: true
           files: files/*
           body: |
-            **Alerte Trading** — analyse Or (XAU/USD) et Bitcoin (BTC/USD) en SMC, CRT et Price Action.
+            **Académie SMC & ICT** — formation au trading de l'or : parcours ICT et Umar Punjabi, tableau d'analyse, backtest. Les outils d'alerte (or, bitcoin) restent dans « Outils ».
 
             | Plateforme | Fichier |
             |---|---|

@@ -17,7 +17,7 @@ window.ATXauAcad = (function () {
   const track = k => C()[k];
   const chapters = k => track(k).chapters;
   const isDone = id => !!(S.ch[id] && S.ch[id].done);
-  function unlocked(k, i) { return i === 0 || isDone(chapters(k)[i - 1].id); }
+  function unlocked(k, i) { const c = chapters(k); return i === 0 || isDone(c[i - 1].id) || c.slice(i).some(x => isDone(x.id)); } // un chapitre ajouté plus tard ne bloque pas ceux déjà validés
   function trackProg(k) { const ch = chapters(k), d = ch.filter(x => isDone(x.id)).length; return { d, n: ch.length, pct: Math.round(d / ch.length * 100) }; }
   function findCh(id) { for (const k of ['ict', 'umar']) { const i = chapters(k).findIndex(x => x.id === id); if (i >= 0) return { k, i, ch: chapters(k)[i] }; } return null; }
 
@@ -27,7 +27,13 @@ window.ATXauAcad = (function () {
       return `<section class="card xa-track xa-${k}"><div class="xa-prof"><span class="xa-av">${T.avatar}</span><div><b>${esc(T.name)}</b><span class="sub">${esc(T.profName)} · ${p.n} chapitres</span></div></div>
         <p class="sub">${esc(T.tagline)}</p><div class="bar"><i style="width:${p.pct}%"></i></div><span class="sub">${p.d} / ${p.n} chapitres validés · niveau 1</span>
         <div class="xa-row"><button class="btn primary" type="button" data-open="${k}">${p.d ? 'Continuer' : 'Commencer'}</button>${nx && p.d ? `<button class="btn" type="button" data-open="${nx.id}">${esc(nx.title)}</button>` : ''}</div></section>`; };
-    return `<div class="xa-head"><div><h2>Académie XAUUSD</h2><p class="sub">Deux spécialisations sur l'or : ICT et Umar Punjabi. Théorie, exemples réels, exercices et évaluation, chapitre par chapitre.</p></div></div>
+    const pi = trackProg('ict'), pu = trackProg('umar'), any = pi.d + pu.d;
+    const steps = [['1', 'Apprendre', 'Chapitres de théorie avec exemples réels, exercice et quiz', 'ict', any ? `${any} chapitre(s) validé(s)` : 'commencez ici'],
+      ['2', 'Analyser', 'Tableau d\'analyse : FVG, CISD, structure, vos dessins et projections', '#board', 'tableau'],
+      ['3', 'Backtester', 'Simulateur : rejouer le marché bougie par bougie et prendre vos trades', '#academy/replay', 'simulateur'],
+      ['4', 'Se certifier', 'Niveaux 2 à 4 : avec le professeur, en autonomie, examen', 'ict', 'après le niveau 1']];
+    const path = `<ol class="xa-path">${steps.map(([n, t, d, go, m]) => `<li><a href="${go[0] === '#' ? go : '#academy/' + go}"><span class="n">${n}</span><b>${t}</b><span class="sub">${d}</span><em>${m}</em></a></li>`).join('')}</ol>`;
+    return path + `<div class="xa-head"><div><h2>Académie XAUUSD</h2><p class="sub">Deux spécialisations sur l'or : ICT et Umar Punjabi. Théorie, exemples réels, exercices et évaluation, chapitre par chapitre.</p></div></div>
       <div class="xa-tracks">${card('ict')}${card('umar')}</div>`;
   }
 
@@ -264,5 +270,5 @@ window.ATXauAcad = (function () {
     q.querySelector('[data-x="xstart"]').onclick = start;
   }
 
-  return { _dbg: () => ({ charts, ctx, cur: ctx && ctx.cur }), homeHTML, render, unmount, isRoute: r => !!r && (r === 'ict' || r === 'umar' || /^(ict|umar)-\d+$/.test(r)), progress: trackProg, state: S };
+  return { _dbg: () => ({ charts, ctx, cur: ctx && ctx.cur }), homeHTML, render, unmount, isRoute: r => !!r && (r === 'ict' || r === 'umar' || /^(ict|umar)-[a-z0-9]+$/.test(r)), progress: trackProg, state: S };
 })();
